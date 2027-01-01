@@ -1,34 +1,21 @@
-# TIZOKU AI — Open-Source AI Agent (Ollama Edition)
+# TIZOKU AI — Multi-Provider Open AI Agent
 
-A ChatGPT / Claude-inspired mobile-first AI Agent PWA powered by **local open-source Ollama models** with **zero API fees**.
+A ChatGPT / Claude-inspired mobile-first AI Agent PWA for **iPhone, Android, and Desktop** supporting both **free-tier phone-direct models** (no computer needed) and **local open-source Ollama models**.
 
-- **Live Web App (iPhone & Android):** https://kanbre.github.io/tizoku-ai-agent/
+- **Live HTTPS App:** https://kanbre.github.io/tizoku-ai-agent/
 
-## Features
+## Supported AI Backends (Switch Anytime in Settings)
 
-- **ChatGPT & Claude-style Interface**: Clean warm-paper Light & charcoal Dark themes, streaming token replies, rich Markdown (headings, lists, tables, blockquotes, syntax-styled code blocks with 1-tap Copy), multi-conversation history sidebar, and Markdown export.
-- **Multi-Step Agentic Tool Loop**: Your local Ollama model can reason and invoke real tools automatically, with collapsible **Agent Steps** cards showing every tool call and observation:
-  - `web_search` — Live open-web knowledge lookup (Wikipedia & Wikidata, zero API key)
-  - `calculate` — Precision safe math & percentage evaluator
-  - `save_memory` / `recall_memory` — Persistent personal memory across conversations
-  - `manage_tasks` — Create, list, and complete tasks directly from chat
-  - `get_datetime` — Exact local & IST date/time
-- **Offline Local Tool Mode**: Works immediately on iPhone & Android even before connecting Ollama—all built-in tools, memory, task planner, voice input, and read-aloud work out of the box.
-- **Mobile Voice Input & Read-Aloud**: Hands-free speech-to-text microphone input and per-message text-to-speech playback with speed control.
+1. **Google Gemini (Free Tier — Recommended for iPhone/Android)** — Direct browser streaming via [Google AI Studio](https://aistudio.google.com/apikey) (`gemini-2.5-flash`, `gemini-2.5-pro`, `gemini-2.0-flash`).
+2. **Groq (Ultra-Fast Free Tier)** — Open-source `llama-3.3-70b-versatile`, `llama-3.1-8b-instant`, and `deepseek-r1-distill-llama-70b` via [Groq Console](https://console.groq.com/keys).
+3. **OpenRouter Free Models** — Free community-hosted open models (`llama-3.3-70b:free`, `gemma-3-27b:free`, `deepseek-r1:free`, `qwen-2.5-72b:free`).
+4. **Local Ollama (Zero API Key)** — Run open-source models privately on your own Mac/Windows/Linux (`OLLAMA_ORIGINS="*" ollama serve`).
 
-## Connecting Local Ollama (Zero API Cost)
+> All API keys, conversations, memories, and tasks stay privately in your device's browser `localStorage`—never stored on any third-party backend.
 
-1. Install [Ollama](https://ollama.com/) on your Mac, Windows, or Linux computer and pull an open-source model:
-   ```bash
-   ollama pull llama3.2
-   # Other great open models: qwen2.5:7b, gemma3:4b, mistral, deepseek-r1:8b
-   ```
-2. Start Ollama with browser CORS enabled:
-   ```bash
-   # macOS / Linux
-   OLLAMA_ORIGINS="*" ollama serve
-
-   # Windows (PowerShell)
-   $env:OLLAMA_ORIGINS="*"; ollama serve
-   ```
-3. *(Optional, for phone access over HTTPS)* Expose Ollama securely using a free quick tunnel (e.g., `cloudflared tunnel --url http://localhost:11434`) or run our included CORS proxy (`node server/ollama-proxy.js`), then paste the URL into **Settings → Ollama Server URL** inside TIZOKU AI and tap **Test & Load Models**.
+## Built-In Agentic Tools
+- `web_search` — Live Wikipedia knowledge search
+- `calculate` — Precision safe math & percentage/GST evaluator
+- `save_memory` / `list_memories` — Persistent long-term memory across chats
+- `manage_tasks` — Create, view, and complete to-do tasks
+- `get_datetime` — Current IST & local date/time

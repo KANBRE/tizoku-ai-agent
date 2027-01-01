@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#C85A32" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>TIZOKU AI — Open-Source Agent</title>
+  <title>TIZOKU AI — Multi-Provider Open Agent</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <style>
     :root {
@@ -58,7 +58,6 @@
     button, input, textarea, select { font-family: inherit; color: inherit; }
     button { border: none; background: none; cursor: pointer; padding: 0; }
 
-    /* Layout */
     .shell { display: flex; height: 100dvh; width: 100%; overflow: hidden; }
     .sidebar {
       width: 276px; flex-shrink: 0; background: var(--surface);
@@ -106,7 +105,6 @@
     .conv-del:hover { opacity: 1; background: var(--surface); color: var(--accent); }
     .sidebar-foot { padding: 12px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
 
-    /* Main Chat Area */
     .main { flex: 1; display: flex; flex-direction: column; min-width: 0; height: 100%; }
     .topbar {
       padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 10px;
@@ -119,19 +117,18 @@
     .status-pill {
       display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px;
       border-radius: 999px; font-size: 0.76rem; font-weight: 700;
-      background: var(--surface-2); border: 1px solid var(--border); max-width: 240px;
+      background: var(--surface-2); border: 1px solid var(--border); max-width: 250px;
       overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
     .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
     .dot-ok { background: var(--teal); }
     .dot-local { background: var(--warn); }
 
-    /* Messages */
     .messages { flex: 1; overflow-y: auto; padding: 18px 14px 28px; scroll-behavior: smooth; }
     .messages-inner { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
-    .welcome { text-align: center; padding: 30px 10px 16px; }
-    .welcome h1 { margin: 10px 0 6px; font-size: 1.55rem; letter-spacing: -0.025em; }
-    .welcome p { margin: 0 auto 20px; max-width: 480px; color: var(--text-2); font-size: 0.9rem; }
+    .welcome { text-align: center; padding: 26px 10px 14px; }
+    .welcome h1 { margin: 10px 0 6px; font-size: 1.5rem; letter-spacing: -0.025em; }
+    .welcome p { margin: 0 auto 18px; max-width: 500px; color: var(--text-2); font-size: 0.89rem; }
     .starter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; text-align: left; }
     .starter-card {
       padding: 13px 14px; border-radius: 15px; background: var(--surface);
@@ -161,7 +158,6 @@
     }
     .mini-btn:hover { color: var(--text); border-color: var(--border-strong); }
 
-    /* Agent Steps Accordion */
     .steps-box {
       margin-bottom: 10px; border-radius: 13px; background: var(--surface);
       border: 1px solid var(--border); overflow: hidden;
@@ -171,12 +167,11 @@
       color: var(--teal); list-style: none; display: flex; align-items: center; gap: 7px;
     }
     .steps-box summary::-webkit-details-marker { display: none; }
-    .steps-body { padding: 0 12px 11px; border-top: 1px solid var(--border); font-size: 0.8rem; display: flex; flex-direction: column; gap: 8px; padding-top: 9px; }
+    .steps-body { padding: 9px 12px 11px; border-top: 1px solid var(--border); font-size: 0.8rem; display: flex; flex-direction: column; gap: 8px; }
     .step-item { padding: 8px 10px; border-radius: 10px; background: var(--surface-2); }
     .step-tool { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.75rem; font-weight: 700; color: var(--accent); }
     .step-out { margin-top: 4px; color: var(--text-2); white-space: pre-wrap; word-break: break-word; font-size: 0.78rem; }
 
-    /* Markdown Rendering */
     .md h1, .md h2, .md h3 { margin: 14px 0 6px; line-height: 1.25; letter-spacing: -0.02em; }
     .md h1 { font-size: 1.3rem; } .md h2 { font-size: 1.12rem; } .md h3 { font-size: 1rem; }
     .md p { margin: 0 0 10px; } .md p:last-child { margin-bottom: 0; }
@@ -194,7 +189,6 @@
     .code-wrap pre { margin: 0; padding: 12px; overflow-x: auto; font-size: 0.82rem; line-height: 1.5; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
     .code-wrap pre code { background: none; border: none; padding: 0; color: inherit; font-size: inherit; }
 
-    /* Composer */
     .composer-wrap {
       padding: 10px 14px calc(12px + env(safe-area-inset-bottom, 0px));
       background: var(--bg); border-top: 1px solid var(--border);
@@ -219,7 +213,6 @@
     @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.6; } }
     .composer-hint { max-width: 780px; margin: 6px auto 0; font-size: 0.72rem; color: var(--text-3); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 
-    /* Modal */
     .modal-bg { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,0.55); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 14px; }
     .modal { width: 100%; max-width: 560px; max-height: 88dvh; overflow-y: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 20px; box-shadow: var(--shadow); }
     .field { margin-bottom: 13px; }
@@ -232,6 +225,12 @@
     .pill-tabs { display: flex; gap: 6px; padding: 4px; background: var(--surface-2); border-radius: 12px; margin-bottom: 14px; }
     .pill-tab { flex: 1; padding: 8px; border-radius: 9px; font-size: 0.8rem; font-weight: 700; color: var(--text-2); }
     .pill-tab.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+    .provider-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+    .provider-card {
+      padding: 10px 11px; border-radius: 12px; background: var(--surface-2); border: 1.5px solid transparent;
+      text-align: left; font-size: 0.8rem;
+    }
+    .provider-card.active { border-color: var(--accent); background: var(--accent-soft); }
     .toast {
       position: fixed; bottom: 86px; left: 50%; transform: translateX(-50%); z-index: 90;
       background: var(--text); color: var(--bg); padding: 8px 16px; border-radius: 999px;
@@ -244,64 +243,95 @@
 
   <script>
     (function () {
-      const STORE_KEY = 'tizoku_ai_agent_v1';
+      const STORE_KEY = 'tizoku_ai_agent_v2';
+
+      const PROVIDERS = {
+        gemini: {
+          name: 'Google Gemini',
+          badge: 'Free Tier • Works on Phone',
+          keyLabel: 'Google AI Studio API Key (stored only on your phone)',
+          keyUrl: 'https://aistudio.google.com/apikey',
+          keyPlaceholder: 'AIzaSy...',
+          models: ['gemini-2.5-flash', 'gemini-2.5-pro', 'gemini-2.0-flash'],
+        },
+        groq: {
+          name: 'Groq (Llama / DeepSeek)',
+          badge: 'Ultra-Fast Free Tier • Phone Ready',
+          keyLabel: 'Groq API Key (stored only on your phone)',
+          keyUrl: 'https://console.groq.com/keys',
+          keyPlaceholder: 'gsk_...',
+          models: ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant', 'deepseek-r1-distill-llama-70b'],
+        },
+        openrouter: {
+          name: 'OpenRouter Free Models',
+          badge: 'Free Open-Source Models',
+          keyLabel: 'OpenRouter API Key (stored only on your phone)',
+          keyUrl: 'https://openrouter.ai/keys',
+          keyPlaceholder: 'sk-or-v1-...',
+          models: ['meta-llama/llama-3.3-70b-instruct:free', 'google/gemma-3-27b-it:free', 'deepseek/deepseek-r1:free', 'qwen/qwen-2.5-72b-instruct:free'],
+        },
+        ollama: {
+          name: 'Local Ollama',
+          badge: '100% Local PC/Mac (Zero Key)',
+          models: ['llama3.2', 'qwen2.5:7b', 'gemma3:4b', 'deepseek-r1:8b', 'mistral'],
+        },
+      };
 
       const DEFAULT_SETTINGS = {
+        provider: 'gemini',
+        geminiKey: '',
+        geminiModel: 'gemini-2.5-flash',
+        groqKey: '',
+        groqModel: 'llama-3.3-70b-versatile',
+        openrouterKey: '',
+        openrouterModel: 'meta-llama/llama-3.3-70b-instruct:free',
         ollamaUrl: 'http://localhost:11434',
-        model: 'llama3.2',
-        availableModels: [],
+        ollamaModel: 'llama3.2',
+        ollamaModels: [],
         ollamaConnected: false,
         toolsEnabled: true,
         temperature: 0.6,
         ttsSpeed: 1,
         autoSpeak: false,
         theme: window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light',
-        systemPrompt: 'You are TIZOKU AI, a helpful, concise, accurate AI assistant and autonomous agent running on local open-source Ollama models. Format answers clearly in Markdown.',
+        systemPrompt: 'You are TIZOKU AI, a helpful, concise, accurate AI assistant and autonomous agent. Format answers cleanly in Markdown.',
       };
-
-      function loadState() {
-        try {
-          const raw = localStorage.getItem(STORE_KEY);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            return {
-              settings: { ...DEFAULT_SETTINGS, ...(parsed.settings || {}), ollamaConnected: false },
-              conversations: Array.isArray(parsed.conversations) && parsed.conversations.length ? parsed.conversations : [makeNewConv()],
-              activeConvId: parsed.activeConvId || null,
-              memories: Array.isArray(parsed.memories) ? parsed.memories : [],
-              tasks: Array.isArray(parsed.tasks) ? parsed.tasks : [],
-            };
-          }
-        } catch (_) {}
-        const first = makeNewConv();
-        return {
-          settings: { ...DEFAULT_SETTINGS },
-          conversations: [first],
-          activeConvId: first.id,
-          memories: [],
-          tasks: [],
-        };
-      }
 
       function makeNewConv() {
         return { id: 'c_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), title: 'New Chat', updatedAt: Date.now(), messages: [] };
       }
 
-      const app = loadState();
-      if (!app.conversations.some((c) => c.id === app.activeConvId)) {
-        app.activeConvId = app.conversations[0].id;
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORE_KEY);
+          if (raw) {
+            const p = JSON.parse(raw);
+            return {
+              settings: { ...DEFAULT_SETTINGS, ...(p.settings || {}), ollamaConnected: false },
+              conversations: Array.isArray(p.conversations) && p.conversations.length ? p.conversations : [makeNewConv()],
+              activeConvId: p.activeConvId || null,
+              memories: Array.isArray(p.memories) ? p.memories : [],
+              tasks: Array.isArray(p.tasks) ? p.tasks : [],
+            };
+          }
+        } catch (_) {}
+        const first = makeNewConv();
+        return { settings: { ...DEFAULT_SETTINGS }, conversations: [first], activeConvId: first.id, memories: [], tasks: [] };
       }
+
+      const app = loadState();
+      if (!app.conversations.some((c) => c.id === app.activeConvId)) app.activeConvId = app.conversations[0].id;
 
       let ui = {
         sidebarOpen: false,
-        modal: null, // 'settings' | 'memory'
-        settingsTab: 'ollama',
+        modal: null,
+        settingsTab: 'provider',
         streaming: false,
         abortController: null,
         recording: false,
         speakingMsgId: null,
-        testingOllama: false,
-        ollamaTestMsg: '',
+        testing: false,
+        testMsg: '',
         toast: null,
       };
 
@@ -327,150 +357,100 @@
         return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       }
 
-      // ========= SAFE RECURSIVE-DESCENT MATH EVALUATOR (NO eval!) =========
+      function isAiReady() {
+        const s = app.settings;
+        if (s.provider === 'gemini') return Boolean(s.geminiKey.trim());
+        if (s.provider === 'groq') return Boolean(s.groqKey.trim());
+        if (s.provider === 'openrouter') return Boolean(s.openrouterKey.trim());
+        if (s.provider === 'ollama') return Boolean(s.ollamaConnected);
+        return false;
+      }
+
+      function activeModelLabel() {
+        const s = app.settings;
+        if (s.provider === 'gemini') return s.geminiKey ? `Gemini • ${s.geminiModel}` : 'Connect Free AI (Tap Here)';
+        if (s.provider === 'groq') return s.groqKey ? `Groq • ${s.groqModel}` : 'Connect Groq Key (Tap Here)';
+        if (s.provider === 'openrouter') return s.openrouterKey ? `OpenRouter • ${s.openrouterModel.split('/').pop()}` : 'Connect OpenRouter (Tap Here)';
+        return s.ollamaConnected ? `Ollama • ${s.ollamaModel}` : 'Local Tool Mode • Connect AI';
+      }
+
+      // ========= SAFE RECURSIVE-DESCENT MATH EVALUATOR =========
       function safeCalculate(rawInput) {
-        let expr = String(rawInput || '').trim();
-        // Support natural phrasing like "18% of 24500"
-        expr = expr.replace(/(\d+(?:\.\d+)?)\s*%\s*of\s*(\d+(?:\.\d+)?)/gi, '($1 / 100 * $2)');
-        expr = expr.replace(/(\d+(?:\.\d+)?)\s*%/g, '($1 / 100)');
-        expr = expr.replace(/×/g, '*').replace(/÷/g, '/').replace(/,/g, '');
+        let expr = String(rawInput || '').trim()
+          .replace(/(\d+(?:\.\d+)?)\s*%\s*of\s*(\d+(?:\.\d+)?)/gi, '($1 / 100 * $2)')
+          .replace(/(\d+(?:\.\d+)?)\s*%/g, '($1 / 100)')
+          .replace(/×/g, '*').replace(/÷/g, '/').replace(/,/g, '');
 
         const tokens = [];
         let i = 0;
         while (i < expr.length) {
           const ch = expr[i];
           if (/\s/.test(ch)) { i++; continue; }
-          if (/[0-9.]/.test(ch)) {
-            let num = '';
-            while (i < expr.length && /[0-9.]/.test(expr[i])) num += expr[i++];
-            tokens.push({ t: 'num', v: parseFloat(num) });
-            continue;
-          }
-          if (/[a-zA-Z]/.test(ch)) {
-            let id = '';
-            while (i < expr.length && /[a-zA-Z]/.test(expr[i])) id += expr[i++];
-            tokens.push({ t: 'id', v: id.toLowerCase() });
-            continue;
-          }
+          if (/[0-9.]/.test(ch)) { let n = ''; while (i < expr.length && /[0-9.]/.test(expr[i])) n += expr[i++]; tokens.push({ t: 'num', v: parseFloat(n) }); continue; }
+          if (/[a-zA-Z]/.test(ch)) { let id = ''; while (i < expr.length && /[a-zA-Z]/.test(expr[i])) id += expr[i++]; tokens.push({ t: 'id', v: id.toLowerCase() }); continue; }
           if ('+-*/^()'.includes(ch)) { tokens.push({ t: 'op', v: ch }); i++; continue; }
           throw new Error(`Unsupported character "${ch}"`);
         }
-
         let pos = 0;
         const peek = () => tokens[pos];
         const next = () => tokens[pos++];
-
-        function parseExpr() {
-          let left = parseTerm();
-          while (peek()?.t === 'op' && (peek().v === '+' || peek().v === '-')) {
-            const op = next().v;
-            const right = parseTerm();
-            left = op === '+' ? left + right : left - right;
-          }
-          return left;
-        }
-        function parseTerm() {
-          let left = parsePow();
-          while (peek()?.t === 'op' && (peek().v === '*' || peek().v === '/')) {
-            const op = next().v;
-            const right = parsePow();
-            if (op === '/' && right === 0) throw new Error('Division by zero');
-            left = op === '*' ? left * right : left / right;
-          }
-          return left;
-        }
-        function parsePow() {
-          let left = parseUnary();
-          if (peek()?.t === 'op' && peek().v === '^') {
-            next();
-            return Math.pow(left, parsePow());
-          }
-          return left;
-        }
-        function parseUnary() {
-          if (peek()?.t === 'op' && peek().v === '-') { next(); return -parseUnary(); }
-          if (peek()?.t === 'op' && peek().v === '+') { next(); return parseUnary(); }
-          return parsePrimary();
-        }
-        function parsePrimary() {
-          const tok = peek();
-          if (!tok) throw new Error('Unexpected end of expression');
+        function pExpr() { let l = pTerm(); while (peek()?.t === 'op' && (peek().v === '+' || peek().v === '-')) { const op = next().v; const r = pTerm(); l = op === '+' ? l + r : l - r; } return l; }
+        function pTerm() { let l = pPow(); while (peek()?.t === 'op' && (peek().v === '*' || peek().v === '/')) { const op = next().v; const r = pPow(); if (op === '/' && r === 0) throw new Error('Division by zero'); l = op === '*' ? l * r : l / r; } return l; }
+        function pPow() { let l = pUnary(); if (peek()?.t === 'op' && peek().v === '^') { next(); return Math.pow(l, pPow()); } return l; }
+        function pUnary() { if (peek()?.t === 'op' && peek().v === '-') { next(); return -pUnary(); } if (peek()?.t === 'op' && peek().v === '+') { next(); return pUnary(); } return pPrim(); }
+        function pPrim() {
+          const tok = peek(); if (!tok) throw new Error('Unexpected end');
           if (tok.t === 'num') { next(); return tok.v; }
           if (tok.t === 'id') {
-            next();
-            if (tok.v === 'pi') return Math.PI;
-            if (tok.v === 'e') return Math.E;
-            if (peek()?.t === 'op' && peek().v === '(') {
-              next();
-              const arg = parseExpr();
-              if (next()?.v !== ')') throw new Error('Missing closing )');
+            next(); if (tok.v === 'pi') return Math.PI; if (tok.v === 'e') return Math.E;
+            if (peek()?.v === '(') {
+              next(); const a = pExpr(); if (next()?.v !== ')') throw new Error('Missing )');
               const fns = { sqrt: Math.sqrt, abs: Math.abs, round: Math.round, floor: Math.floor, ceil: Math.ceil, sin: Math.sin, cos: Math.cos, tan: Math.tan, log: Math.log10, ln: Math.log };
               if (!fns[tok.v]) throw new Error(`Unknown function ${tok.v}`);
-              return fns[tok.v](arg);
+              return fns[tok.v](a);
             }
-            throw new Error(`Unknown identifier ${tok.v}`);
+            throw new Error(`Unknown ${tok.v}`);
           }
-          if (tok.t === 'op' && tok.v === '(') {
-            next();
-            const val = parseExpr();
-            if (next()?.v !== ')') throw new Error('Missing closing )');
-            return val;
-          }
+          if (tok.v === '(') { next(); const v = pExpr(); if (next()?.v !== ')') throw new Error('Missing )'); return v; }
           throw new Error('Invalid syntax');
         }
-
-        const result = parseExpr();
-        if (pos < tokens.length) throw new Error('Unexpected trailing input');
-        if (!Number.isFinite(result)) throw new Error('Result is not finite');
-        return Number(result.toFixed(8));
+        const val = pExpr();
+        if (pos < tokens.length || !Number.isFinite(val)) throw new Error('Invalid math expression');
+        return Number(val.toFixed(8));
       }
 
-      // ========= AGENTIC TOOLS (100% FREE, ZERO API KEYS) =========
+      // ========= AGENTIC TOOLS =========
       async function runTool(name, args = {}) {
         if (name === 'calculate') {
-          try {
-            const val = safeCalculate(args.expression || '');
-            return { ok: true, output: `${args.expression} = ${val}` };
-          } catch (err) {
-            return { ok: false, output: `Math error: ${err.message}` };
-          }
+          try { return { ok: true, output: `${args.expression} = ${safeCalculate(args.expression)}` }; }
+          catch (err) { return { ok: false, output: `Math error: ${err.message}` }; }
         }
-
         if (name === 'get_datetime') {
           const now = new Date();
-          const ist = now.toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'full', timeStyle: 'medium' });
-          const local = now.toLocaleString(undefined, { dateStyle: 'full', timeStyle: 'medium' });
-          return { ok: true, output: `India (IST): ${ist}\nDevice Local: ${local}` };
+          return {
+            ok: true,
+            output: `India (IST): ${now.toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'full', timeStyle: 'medium' })}\nDevice Local: ${now.toLocaleString(undefined, { dateStyle: 'full', timeStyle: 'medium' })}`,
+          };
         }
-
         if (name === 'web_search') {
           const q = String(args.query || '').trim();
           if (!q) return { ok: false, output: 'Missing search query' };
           try {
-            const searchUrl = `https://en.wikipedia.org/w/api.php?origin=*&action=query&list=search&srsearch=${encodeURIComponent(q)}&srlimit=3&format=json`;
-            const res = await fetch(searchUrl);
+            const res = await fetch(`https://en.wikipedia.org/w/api.php?origin=*&action=query&list=search&srsearch=${encodeURIComponent(q)}&srlimit=3&format=json`);
             const data = await res.json();
             const hits = data?.query?.search || [];
             if (!hits.length) return { ok: true, output: `No Wikipedia results found for "${q}".` };
-
             const topTitle = hits[0].title;
-            const extUrl = `https://en.wikipedia.org/w/api.php?origin=*&action=query&prop=extracts&exintro=1&explaintext=1&exsentences=4&titles=${encodeURIComponent(topTitle)}&format=json`;
-            const extRes = await fetch(extUrl);
+            const extRes = await fetch(`https://en.wikipedia.org/w/api.php?origin=*&action=query&prop=extracts&exintro=1&explaintext=1&exsentences=4&titles=${encodeURIComponent(topTitle)}&format=json`);
             const extData = await extRes.json();
             const page = Object.values(extData?.query?.pages || {})[0];
             const summary = (page?.extract || '').trim();
             const url = `https://en.wikipedia.org/wiki/${encodeURIComponent(topTitle.replace(/ /g, '_'))}`;
-
-            const other = hits.slice(1).map((h) => `- ${h.title}`).join('\n');
-            return {
-              ok: true,
-              output: `Top result: ${topTitle}\n${summary || hits[0].snippet.replace(/<[^>]+>/g, '')}\nSource: ${url}${other ? `\nRelated:\n${other}` : ''}`,
-            };
+            return { ok: true, output: `Top result: ${topTitle}\n${summary || hits[0].snippet.replace(/<[^>]+>/g, '')}\nSource: ${url}` };
           } catch (err) {
-            return { ok: false, output: `Web lookup unavailable offline (${err.message}).` };
+            return { ok: false, output: `Web search failed: ${err.message}` };
           }
         }
-
         if (name === 'save_memory') {
           const fact = String(args.fact || '').trim();
           if (!fact) return { ok: false, output: 'No memory text provided' };
@@ -478,12 +458,9 @@
           persist();
           return { ok: true, output: `Saved to long-term memory: "${fact}"` };
         }
-
         if (name === 'list_memories') {
-          if (!app.memories.length) return { ok: true, output: 'No memories saved yet.' };
-          return { ok: true, output: app.memories.map((m, i) => `${i + 1}. ${m.text}`).join('\n') };
+          return { ok: true, output: app.memories.length ? app.memories.map((m, i) => `${i + 1}. ${m.text}`).join('\n') : 'No memories saved yet.' };
         }
-
         if (name === 'manage_tasks') {
           const action = String(args.action || 'list').toLowerCase();
           if (action === 'add' && args.title) {
@@ -496,93 +473,108 @@
             if (match) { match.done = true; persist(); return { ok: true, output: `Completed task: "${match.title}"` }; }
             return { ok: false, output: `No open task matching "${args.title}" found.` };
           }
-          if (!app.tasks.length) return { ok: true, output: 'Your task list is currently empty.' };
-          return { ok: true, output: app.tasks.map((t, i) => `${i + 1}. [${t.done ? 'x' : ' '}] ${t.title}`).join('\n') };
+          return { ok: true, output: app.tasks.length ? app.tasks.map((t, i) => `${i + 1}. [${t.done ? 'x' : ' '}] ${t.title}`).join('\n') : 'Your task list is empty.' };
         }
-
         return { ok: false, output: `Unknown tool: ${name}` };
       }
 
-      // ========= OLLAMA CONNECTION & STREAMING =========
-      async function testOllamaConnection(silent = false) {
-        ui.testingOllama = true;
-        if (!silent) ui.ollamaTestMsg = 'Connecting to Ollama...';
-        render();
-        const base = app.settings.ollamaUrl.replace(/\/$/, '');
-        try {
-          const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), 5000);
-          const res = await fetch(`${base}/api/tags`, { signal: controller.signal });
-          clearTimeout(timer);
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const data = await res.json();
-          const models = (data.models || []).map((m) => m.name);
-          app.settings.availableModels = models;
-          app.settings.ollamaConnected = true;
-          if (models.length && !models.includes(app.settings.model)) {
-            app.settings.model = models[0];
-          }
-          persist();
-          ui.ollamaTestMsg = models.length
-            ? `Connected! Loaded ${models.length} local model(s): ${models.slice(0, 4).join(', ')}`
-            : 'Connected to Ollama, but no models pulled yet. Run: ollama pull llama3.2';
-          if (!silent) toast('Connected to Ollama');
-        } catch (err) {
-          app.settings.ollamaConnected = false;
-          ui.ollamaTestMsg = `Cannot reach ${base} (${err.name === 'AbortError' ? 'timeout' : err.message}). Using built-in Local Tool Mode until Ollama is connected.`;
-        } finally {
-          ui.testingOllama = false;
-          render();
-        }
-      }
+      // ========= SYSTEM PROMPT =========
+      function buildSystemPrompt() {
+        const mems = app.memories.length ? `\n\nUser saved memories:\n${app.memories.slice(0, 12).map((m) => `- ${m.text}`).join('\n')}` : '';
+        const openTasks = app.tasks.filter((t) => !t.done);
+        const taskBlock = openTasks.length ? `\n\nUser open tasks:\n${openTasks.slice(0, 8).map((t) => `- ${t.title}`).join('\n')}` : '';
+        if (!app.settings.toolsEnabled) return app.settings.systemPrompt + mems + taskBlock;
 
-      function buildOllamaSystemPrompt() {
-        const memoryBlock = app.memories.length
-          ? `\n\nUser long-term memories:\n${app.memories.slice(0, 12).map((m) => `- ${m.text}`).join('\n')}`
-          : '';
-        const taskBlock = app.tasks.filter((t) => !t.done).length
-          ? `\n\nUser open tasks:\n${app.tasks.filter((t) => !t.done).slice(0, 8).map((t) => `- ${t.title}`).join('\n')}`
-          : '';
+        return `${app.settings.systemPrompt}${mems}${taskBlock}
 
-        if (!app.settings.toolsEnabled) {
-          return app.settings.systemPrompt + memoryBlock + taskBlock;
-        }
-
-        return `${app.settings.systemPrompt}${memoryBlock}${taskBlock}
-
-You have access to real tools. When a tool helps answer accurately (live facts, calculations, time, saving memories, or managing tasks), output ONLY a single XML tag and stop:
+You can invoke tools when helpful (live facts, math, current time, saving user memories, or managing tasks) by replying with ONLY a single XML tag:
 <tool_call>{"name":"web_search","args":{"query":"..."}}</tool_call>
-Available tools:
-- web_search: {"query": string} — live Wikipedia/knowledge search
-- calculate: {"expression": string} — exact math evaluator
-- get_datetime: {} — exact current date and IST time
-- save_memory: {"fact": string} — save a user fact/preference permanently
-- list_memories: {} — inspect saved memories
-- manage_tasks: {"action": "add"|"list"|"complete", "title": string} — manage user's to-do list
+Tools:
+- web_search: {"query": string}
+- calculate: {"expression": string}
+- get_datetime: {}
+- save_memory: {"fact": string}
+- list_memories: {}
+- manage_tasks: {"action": "add"|"list"|"complete", "title": string}
 
-When you do NOT need a tool, reply directly to the user in clear Markdown.`;
+When no tool is needed, reply directly in crisp Markdown.`;
       }
 
-      async function streamOllamaTurn(ollamaMessages, onDelta, signal) {
-        const base = app.settings.ollamaUrl.replace(/\/$/, '');
+      // ========= UNIFIED STREAMING CLIENT (GEMINI / GROQ / OPENROUTER / OLLAMA) =========
+      async function streamModelTurn(systemPrompt, messages, onDelta, signal) {
+        const s = app.settings;
+
+        // 1. Google Gemini Free Tier (Direct Browser SSE)
+        if (s.provider === 'gemini') {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(s.geminiModel)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(s.geminiKey.trim())}`;
+          const contents = messages.map((m) => ({
+            role: m.role === 'assistant' ? 'model' : 'user',
+            parts: [{ text: m.content }],
+          }));
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: systemPrompt }] },
+              contents,
+              generationConfig: { temperature: Number(s.temperature) || 0.6 },
+            }),
+            signal,
+          });
+          if (!res.ok) {
+            const errTxt = await res.text().catch(() => '');
+            throw new Error(`Gemini error (${res.status}): ${errTxt.slice(0, 140)}`);
+          }
+          return readSseStream(res, (obj) => obj?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('') || '', onDelta);
+        }
+
+        // 2. Groq or OpenRouter (OpenAI-Compatible SSE)
+        if (s.provider === 'groq' || s.provider === 'openrouter') {
+          const isGroq = s.provider === 'groq';
+          const endpoint = isGroq ? 'https://api.groq.com/openai/v1/chat/completions' : 'https://openrouter.ai/api/v1/chat/completions';
+          const key = isGroq ? s.groqKey.trim() : s.openrouterKey.trim();
+          const model = isGroq ? s.groqModel : s.openrouterModel;
+          const headers = { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` };
+          if (!isGroq) {
+            headers['HTTP-Referer'] = window.location.href;
+            headers['X-Title'] = 'TIZOKU AI Agent';
+          }
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers,
+            body: JSON.stringify({
+              model,
+              stream: true,
+              temperature: Number(s.temperature) || 0.6,
+              messages: [{ role: 'system', content: systemPrompt }, ...messages],
+            }),
+            signal,
+          });
+          if (!res.ok) {
+            const errTxt = await res.text().catch(() => '');
+            throw new Error(`${isGroq ? 'Groq' : 'OpenRouter'} error (${res.status}): ${errTxt.slice(0, 140)}`);
+          }
+          return readSseStream(res, (obj) => obj?.choices?.[0]?.delta?.content || '', onDelta);
+        }
+
+        // 3. Local Ollama (NDJSON stream)
+        const base = s.ollamaUrl.replace(/\/$/, '');
         const res = await fetch(`${base}/api/chat`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            model: app.settings.model,
-            messages: ollamaMessages,
+            model: s.ollamaModel,
             stream: true,
-            options: { temperature: Number(app.settings.temperature) || 0.6 },
+            options: { temperature: Number(s.temperature) || 0.6 },
+            messages: [{ role: 'system', content: systemPrompt }, ...messages],
           }),
           signal,
         });
         if (!res.ok) throw new Error(`Ollama returned HTTP ${res.status}`);
-
         const reader = res.body.getReader();
         const decoder = new TextDecoder();
         let buffer = '';
         let full = '';
-
         while (true) {
           const { value, done } = await reader.read();
           if (done) break;
@@ -592,101 +584,122 @@ When you do NOT need a tool, reply directly to the user in clear Markdown.`;
           for (const line of lines) {
             if (!line.trim()) continue;
             try {
-              const obj = JSON.parse(line);
-              const chunk = obj.message?.content || '';
-              if (chunk) {
-                full += chunk;
-                onDelta(full);
-              }
+              const chunk = JSON.parse(line)?.message?.content || '';
+              if (chunk) { full += chunk; onDelta(full); }
             } catch (_) {}
           }
         }
         return full;
       }
 
-      // ========= BUILT-IN LOCAL TOOL AGENT (WHEN OLLAMA IS OFFLINE) =========
-      async function runLocalFallbackAgent(userText, aiMsg) {
-        const low = userText.trim().toLowerCase();
+      async function readSseStream(res, extractDelta, onDelta) {
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = '';
+        let full = '';
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          const lines = buffer.split('\n');
+          buffer = lines.pop() || '';
+          for (const line of lines) {
+            const trimmed = line.trim();
+            if (!trimmed.startsWith('data:')) continue;
+            const payload = trimmed.slice(5).trim();
+            if (!payload || payload === '[DONE]') continue;
+            try {
+              const chunk = extractDelta(JSON.parse(payload));
+              if (chunk) { full += chunk; onDelta(full); }
+            } catch (_) {}
+          }
+        }
+        return full;
+      }
 
-        // 1. Save memory
+      async function testOllama(silent = false) {
+        ui.testing = true;
+        if (!silent) ui.testMsg = 'Connecting to Ollama...';
+        render();
+        const base = app.settings.ollamaUrl.replace(/\/$/, '');
+        try {
+          const ctrl = new AbortController();
+          const t = setTimeout(() => ctrl.abort(), 5000);
+          const res = await fetch(`${base}/api/tags`, { signal: ctrl.signal });
+          clearTimeout(t);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          const models = (data.models || []).map((m) => m.name);
+          app.settings.ollamaModels = models;
+          app.settings.ollamaConnected = true;
+          if (models.length && !models.includes(app.settings.ollamaModel)) app.settings.ollamaModel = models[0];
+          persist();
+          ui.testMsg = models.length ? `Connected! Found ${models.length} model(s): ${models.slice(0, 4).join(', ')}` : 'Connected! Run "ollama pull llama3.2" to add a model.';
+          if (!silent) toast('Ollama connected');
+        } catch (err) {
+          app.settings.ollamaConnected = false;
+          ui.testMsg = `Cannot reach ${base}. On phone without a PC, switch to Google Gemini (Free Tier) or Groq above!`;
+        } finally {
+          ui.testing = false;
+          render();
+        }
+      }
+
+      // ========= LOCAL TOOL FALLBACK (WHEN NO KEY / OLLAMA CONNECTED) =========
+      async function runLocalToolFallback(userText, aiMsg) {
+        const low = userText.trim().toLowerCase();
         const memMatch = userText.match(/^(?:remember(?:\s+that)?|save\s+memory[:\s]*|note\s+that)\s+(.+)/i);
         if (memMatch) {
           const res = await runTool('save_memory', { fact: memMatch[1].trim() });
           aiMsg.steps.push({ tool: 'save_memory', args: { fact: memMatch[1].trim() }, output: res.output });
-          aiMsg.content = `Got it — I've saved that to your personal memory:\n\n> ${memMatch[1].trim()}\n\nYou can view or edit all memories anytime under **Memory & Tasks** in the sidebar.`;
+          aiMsg.content = `Saved to your long-term memory:\n\n> ${memMatch[1].trim()}`;
           return;
         }
-
-        // 2. Recall memory
         if (/^(what do you remember|show|list).*(memor|about me)/i.test(low)) {
           const res = await runTool('list_memories', {});
           aiMsg.steps.push({ tool: 'list_memories', args: {}, output: res.output });
           aiMsg.content = `### Your Saved Memories\n\n${res.output}`;
           return;
         }
-
-        // 3. Task manager
-        const addTaskMatch = userText.match(/^(?:add\s+task|create\s+task|remind\s+me\s+to|todo[:\s]+)\s+(.+)/i);
-        if (addTaskMatch) {
-          const res = await runTool('manage_tasks', { action: 'add', title: addTaskMatch[1].trim() });
-          aiMsg.steps.push({ tool: 'manage_tasks', args: { action: 'add', title: addTaskMatch[1].trim() }, output: res.output });
+        const addT = userText.match(/^(?:add\s+task|create\s+task|remind\s+me\s+to|todo[:\s]+)\s+(.+)/i);
+        if (addT) {
+          const res = await runTool('manage_tasks', { action: 'add', title: addT[1].trim() });
+          aiMsg.steps.push({ tool: 'manage_tasks', args: { action: 'add', title: addT[1].trim() }, output: res.output });
           const list = await runTool('manage_tasks', { action: 'list' });
-          aiMsg.content = `Added to your task list!\n\n### Current Tasks\n\`\`\`text\n${list.output}\n\`\`\``;
-          return;
-        }
-        const doneTaskMatch = userText.match(/^(?:complete|finish|done|mark\s+done)\s+(?:task\s+)?(.+)/i);
-        if (doneTaskMatch) {
-          const res = await runTool('manage_tasks', { action: 'complete', title: doneTaskMatch[1].trim() });
-          aiMsg.steps.push({ tool: 'manage_tasks', args: { action: 'complete', title: doneTaskMatch[1].trim() }, output: res.output });
-          aiMsg.content = res.output;
+          aiMsg.content = `Added task!\n\n\`\`\`text\n${list.output}\n\`\`\``;
           return;
         }
         if (/^(show|list|my|what are my)\s+tasks?/i.test(low)) {
           const res = await runTool('manage_tasks', { action: 'list' });
           aiMsg.steps.push({ tool: 'manage_tasks', args: { action: 'list' }, output: res.output });
-          aiMsg.content = `### Your Tasks\n\`\`\`text\n${res.output}\n\`\`\``;
+          aiMsg.content = `### Your Tasks\n\n\`\`\`text\n${res.output}\n\`\`\``;
           return;
         }
-
-        // 4. Date / Time
         if (/(what\s+(is\s+the\s+)?(time|date|day)|current\s+time|today'?s\s+date)/i.test(low)) {
           const res = await runTool('get_datetime', {});
           aiMsg.steps.push({ tool: 'get_datetime', args: {}, output: res.output });
-          aiMsg.content = `Here is the current date and time:\n\n${res.output.replace(/\n/g, '\n\n')}`;
+          aiMsg.content = `### Current Date & Time\n\n${res.output.replace(/\n/g, '\n\n')}`;
           return;
         }
-
-        // 5. Math / Percentage / GST Calculation
-        const mathDirect = userText.replace(/^(?:calculate|compute|what\s+is|solve|eval)\s+/i, '').replace(/\?$/, '').trim();
-        const looksMath = /^[\d\s+\-*/^().%×÷,]+$/.test(mathDirect) || /\d+\s*%\s*of\s*\d+/i.test(mathDirect) || /\b(sqrt|sin|cos|tan|log|ln)\s*\(/i.test(mathDirect);
-        if (looksMath && /\d/.test(mathDirect)) {
-          const res = await runTool('calculate', { expression: mathDirect });
-          aiMsg.steps.push({ tool: 'calculate', args: { expression: mathDirect }, output: res.output });
-          if (res.ok) {
-            aiMsg.content = `### Calculation Result\n\n\`${res.output}\``;
-            return;
-          }
+        const mathRaw = userText.replace(/^(?:calculate|compute|what\s+is|solve|eval)\s+/i, '').replace(/\?$/, '').trim();
+        if ((/^[\d\s+\-*/^().%×÷,]+$/.test(mathRaw) || /\d+\s*%\s*of\s*\d+/i.test(mathRaw) || /\b(sqrt|sin|cos|tan|log|ln)\s*\(/i.test(mathRaw)) && /\d/.test(mathRaw)) {
+          const res = await runTool('calculate', { expression: mathRaw });
+          aiMsg.steps.push({ tool: 'calculate', args: { expression: mathRaw }, output: res.output });
+          if (res.ok) { aiMsg.content = `### Calculation Result\n\n\`${res.output}\``; return; }
         }
-
-        // 6. Live Open-Web Knowledge Search (Wikipedia)
-        const searchQuery = userText
-          .replace(/^(?:search(\s+for)?|look\s+up|who\s+is|who\s+built|what\s+is|tell\s+me\s+about|explain)\s+/i, '')
-          .replace(/\?$/, '')
-          .trim();
-
-        if (searchQuery.length >= 2) {
-          const res = await runTool('web_search', { query: searchQuery });
-          aiMsg.steps.push({ tool: 'web_search', args: { query: searchQuery }, output: res.output });
+        const q = userText.replace(/^(?:search(\s+for)?|look\s+up|who\s+is|who\s+built|what\s+is|tell\s+me\s+about|explain)\s+/i, '').replace(/\?$/, '').trim();
+        if (q.length >= 2) {
+          const res = await runTool('web_search', { query: q });
+          aiMsg.steps.push({ tool: 'web_search', args: { query: q }, output: res.output });
           if (res.ok && !res.output.startsWith('No Wikipedia results')) {
-            aiMsg.content = `${res.output.replace(/^Top result:\s*(.+)\n/, '### $1\n\n').replace(/\nSource:\s*(https?:\/\/\S+)/, '\n\n[Read full article on Wikipedia]($1)')}\n\n---\n*Running in **Local Tool Mode** (Ollama is not connected yet). Open **Settings → Ollama** to connect your local open-source model (\`llama3.2\`, \`qwen2.5\`, \`gemma3\`, or \`deepseek-r1\`) for full conversational AI & coding.*`;
+            aiMsg.content = `${res.output.replace(/^Top result:\s*(.+)\n/, '### $1\n\n').replace(/\nSource:\s*(https?:\/\/\S+)/, '\n\n[Read full article on Wikipedia]($1)')}\n\n---\n*Running in **Local Tool Mode**. Tap **⚙️ Settings** (top-right) to paste a free **Google Gemini**, **Groq**, or **OpenRouter** key right on your phone—or connect **Local Ollama**—for full ChatGPT/Claude-level conversation!*`;
             return;
           }
         }
-
-        aiMsg.content = `I'm currently in **Local Tool Mode** because no local **Ollama** server is connected yet.\n\n### What works right now (zero setup):\n- **Live Web Search**: *"Who built Brihadeeswarar Temple?"* or *"Search Quantum computing"*\n- **Precision Math**: *"Calculate 18% of 24500"* or *"sqrt(144) + 25 * 4"*\n- **Long-Term Memory**: *"Remember my shift starts at 9:30 AM"*\n- **Task Manager**: *"Add task Review employee attendance at 6 PM"*\n- **Date & Time**: *"What time is it?"*\n\n### Connect Full Open-Source AI (Ollama — Zero API Fees):\nOpen **Settings** (top-right gear) to connect \`llama3.2\`, \`qwen2.5\`, \`gemma3\`, or \`deepseek-r1\` running privately on your computer!`;
+        aiMsg.content = `You're in **Local Tool Mode**—tap **⚙️ Settings** (top-right) to connect a **free AI model right on your phone** (no computer needed):\n\n- **Google Gemini (Free Tier)** — grab a free key at [Google AI Studio](https://aistudio.google.com/apikey)\n- **Groq (Free Llama 3.3 / DeepSeek)** — ultra-fast free key at [Groq Console](https://console.groq.com/keys)\n- **OpenRouter** — free open-source models\n- **Local Ollama** — connect your PC/Mac with zero key`;
       }
 
-      // ========= SEND MESSAGE & MULTI-STEP AGENT LOOP =========
+      // ========= SEND & MULTI-STEP AGENT LOOP =========
       async function handleSend(textOverride) {
         if (ui.streaming) return;
         const inputEl = document.getElementById('composer-input');
@@ -694,9 +707,7 @@ When you do NOT need a tool, reply directly to the user in clear Markdown.`;
         if (!text) return;
 
         const conv = getActiveConv();
-        if (conv.messages.length === 0) {
-          conv.title = text.slice(0, 42) + (text.length > 42 ? '…' : '');
-        }
+        if (conv.messages.length === 0) conv.title = text.slice(0, 42) + (text.length > 42 ? '…' : '');
         conv.messages.push({ id: 'u_' + Date.now(), role: 'user', content: text, ts: Date.now() });
         if (inputEl) { inputEl.value = ''; inputEl.style.height = 'auto'; }
 
@@ -705,7 +716,7 @@ When you do NOT need a tool, reply directly to the user in clear Markdown.`;
           role: 'assistant',
           content: '',
           steps: [],
-          modelUsed: app.settings.ollamaConnected ? app.settings.model : 'Local Tool Mode',
+          modelUsed: isAiReady() ? activeModelLabel() : 'Local Tool Mode',
           ts: Date.now(),
         };
         conv.messages.push(aiMsg);
@@ -717,23 +728,17 @@ When you do NOT need a tool, reply directly to the user in clear Markdown.`;
         scrollToBottom();
 
         try {
-          if (!app.settings.ollamaConnected) {
-            await runLocalFallbackAgent(text, aiMsg);
+          if (!isAiReady()) {
+            await runLocalToolFallback(text, aiMsg);
           } else {
-            // Multi-step Ollama Agentic ReAct Loop (up to 4 tool steps)
-            const history = [
-              { role: 'system', content: buildOllamaSystemPrompt() },
-              ...conv.messages
-                .slice(0, -1)
-                .slice(-14)
-                .map((m) => ({ role: m.role, content: m.content })),
-            ];
+            const sysPrompt = buildSystemPrompt();
+            const history = conv.messages.slice(0, -1).slice(-14).map((m) => ({ role: m.role, content: m.content }));
 
             for (let step = 0; step < 4; step++) {
-              const reply = await streamOllamaTurn(
+              const reply = await streamModelTurn(
+                sysPrompt,
                 history,
                 (partial) => {
-                  // Hide raw <tool_call> tag while streaming cleanly
                   aiMsg.content = partial.replace(/<tool_call>[\s\S]*?(<\/tool_call>|$)/g, '').trim();
                   updateStreamingMessage(aiMsg);
                 },
@@ -748,7 +753,7 @@ When you do NOT need a tool, reply directly to the user in clear Markdown.`;
                   const toolRes = await runTool(parsed.name, parsed.args || {});
                   aiMsg.steps.push({ tool: parsed.name, args: parsed.args || {}, output: toolRes.output });
                   history.push({ role: 'assistant', content: reply });
-                  history.push({ role: 'user', content: `[Tool Result for ${parsed.name}]:\n${toolRes.output}\n\nNow provide your clear final Markdown answer to the user.` });
+                  history.push({ role: 'user', content: `[Tool Result for ${parsed.name}]:\n${toolRes.output}\n\nProvide your final helpful Markdown answer now.` });
                   aiMsg.content = '';
                   render();
                   scrollToBottom();
@@ -764,10 +769,7 @@ When you do NOT need a tool, reply directly to the user in clear Markdown.`;
           if (err.name === 'AbortError') {
             aiMsg.content = (aiMsg.content || '') + '\n\n*(Stopped)*';
           } else {
-            app.settings.ollamaConnected = false;
-            aiMsg.modelUsed = 'Local Tool Mode (Fallback)';
-            await runLocalFallbackAgent(text, aiMsg);
-            toast('Ollama disconnected — fell back to Local Tool Mode');
+            aiMsg.content = `**Connection Error:** ${err.message}\n\nDouble-check your API key or model in **⚙️ Settings** (top-right).`;
           }
         } finally {
           ui.streaming = false;
@@ -779,18 +781,14 @@ When you do NOT need a tool, reply directly to the user in clear Markdown.`;
         }
       }
 
-      // ========= RICH MARKDOWN RENDERER =========
       function renderMarkdown(raw) {
         if (!raw) return '<span style="color:var(--text-3)">Thinking…</span>';
-
-        // Extract optional <think>...</think> reasoning block (DeepSeek-R1 / Qwen3)
         let thinkHtml = '';
         let src = String(raw).replace(/<think>([\s\S]*?)<\/think>/g, (_, inner) => {
           thinkHtml += `<details class="steps-box"><summary>Model Reasoning</summary><div class="steps-body"><div class="step-out">${esc(inner.trim())}</div></div></details>`;
           return '';
         }).trim();
 
-        // Extract fenced code blocks before escaping
         const codeBlocks = [];
         src = src.replace(/```([a-zA-Z0-9_-]*)\n([\s\S]*?)```/g, (_, lang, code) => {
           const idx = codeBlocks.length;
@@ -798,18 +796,13 @@ When you do NOT need a tool, reply directly to the user in clear Markdown.`;
           return `@@CODEBLOCK_${idx}@@`;
         });
 
-        let html = esc(src);
+        let html = esc(src)
+          .replace(/^### (.+)$/gm, '<h3>$1</h3>')
+          .replace(/^## (.+)$/gm, '<h2>$1</h2>')
+          .replace(/^# (.+)$/gm, '<h1>$1</h1>')
+          .replace(/^---$/gm, '<hr style="border:none;border-top:1px solid var(--border);margin:12px 0" />')
+          .replace(/^&gt; (.+)$/gm, '<blockquote>$1</blockquote>');
 
-        // Headings
-        html = html.replace(/^### (.+)$/gm, '<h3>$1</h3>');
-        html = html.replace(/^## (.+)$/gm, '<h2>$1</h2>');
-        html = html.replace(/^# (.+)$/gm, '<h1>$1</h1>');
-        html = html.replace(/^---$/gm, '<hr style="border:none;border-top:1px solid var(--border);margin:12px 0" />');
-
-        // Blockquotes
-        html = html.replace(/^&gt; (.+)$/gm, '<blockquote>$1</blockquote>');
-
-        // Simple Markdown Tables
         html = html.replace(/((?:^\|.+\|\n?)+)/gm, (block) => {
           const lines = block.trim().split('\n').filter(Boolean);
           if (lines.length < 2 || !/^\|[\s:|-]+\|$/.test(lines[1].trim())) return block;
@@ -819,28 +812,20 @@ When you do NOT need a tool, reply directly to the user in clear Markdown.`;
           return `<table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`;
         });
 
-        // Lists
         html = html.replace(/^(?:- |\* )(.+)$/gm, '<li>$1</li>');
         html = html.replace(/(<li>[\s\S]*?<\/li>)(?=\n(?!<li>)|$)/g, '<ul>$1</ul>');
-
-        // Inline formatting
         html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
         html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
         html = html.replace(/\*([^*]+)\*/g, '<em>$1</em>');
         html = html.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
 
-        // Paragraphs
-        html = html
-          .split(/\n{2,}/)
-          .map((chunk) => {
-            const c = chunk.trim();
-            if (!c) return '';
-            if (/^<(h[1-3]|ul|ol|table|blockquote|hr)/.test(c) || /^@@CODEBLOCK_\d+@@$/.test(c)) return c;
-            return `<p>${c.replace(/\n/g, '<br/>')}</p>`;
-          })
-          .join('');
+        html = html.split(/\n{2,}/).map((chunk) => {
+          const c = chunk.trim();
+          if (!c) return '';
+          if (/^<(h[1-3]|ul|ol|table|blockquote|hr)/.test(c) || /^@@CODEBLOCK_\d+@@$/.test(c)) return c;
+          return `<p>${c.replace(/\n/g, '<br/>')}</p>`;
+        }).join('');
 
-        // Restore code blocks with Copy button
         html = html.replace(/@@CODEBLOCK_(\d+)@@/g, (_, idx) => {
           const b = codeBlocks[Number(idx)];
           const b64 = btoa(unescape(encodeURIComponent(b.code)));
@@ -850,25 +835,19 @@ When you do NOT need a tool, reply directly to the user in clear Markdown.`;
         return thinkHtml + `<div class="md">${html}</div>`;
       }
 
-      // ========= VOICE INPUT & READ-ALOUD =========
       let recognition = null;
       function toggleVoiceInput() {
         const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
         if (!SR) { toast('Voice input not supported in this browser'); return; }
-        if (ui.recording && recognition) {
-          recognition.stop();
-          ui.recording = false;
-          render();
-          return;
-        }
+        if (ui.recording && recognition) { recognition.stop(); ui.recording = false; render(); return; }
         recognition = new SR();
         recognition.lang = 'en-IN';
         recognition.interimResults = false;
         recognition.onstart = () => { ui.recording = true; render(); };
         recognition.onresult = (e) => {
-          const transcript = e.results?.[0]?.[0]?.transcript || '';
+          const tr = e.results?.[0]?.[0]?.transcript || '';
           const el = document.getElementById('composer-input');
-          if (el && transcript) { el.value = (el.value ? el.value + ' ' : '') + transcript; el.focus(); }
+          if (el && tr) { el.value = (el.value ? el.value + ' ' : '') + tr; el.focus(); }
         };
         recognition.onerror = () => { ui.recording = false; render(); toast('Voice capture stopped'); };
         recognition.onend = () => { ui.recording = false; render(); };
@@ -877,21 +856,11 @@ When you do NOT need a tool, reply directly to the user in clear Markdown.`;
 
       function speakText(msgId, rawText) {
         if (!('speechSynthesis' in window)) { toast('Read-aloud unavailable'); return; }
-        if (ui.speakingMsgId === msgId) {
-          window.speechSynthesis.cancel();
-          ui.speakingMsgId = null;
-          render();
-          return;
-        }
+        if (ui.speakingMsgId === msgId) { window.speechSynthesis.cancel(); ui.speakingMsgId = null; render(); return; }
         window.speechSynthesis.cancel();
-        const plain = String(rawText)
-          .replace(/```[\s\S]*?```/g, ' Code snippet. ')
-          .replace(/[#*_`>\[\]]/g, '')
-          .replace(/https?:\/\/\S+/g, '')
-          .trim();
+        const plain = String(rawText).replace(/```[\s\S]*?```/g, ' Code snippet. ').replace(/[#*_`>\[\]]/g, '').replace(/https?:\/\/\S+/g, '').trim();
         const u = new SpeechSynthesisUtterance(plain.slice(0, 1800));
-        u.rate = Number(app.settings.ttsSpeed) || 1;
-        u.lang = 'en-IN';
+        u.rate = Number(app.settings.ttsSpeed) || 1; u.lang = 'en-IN';
         u.onend = () => { ui.speakingMsgId = null; render(); };
         u.onerror = () => { ui.speakingMsgId = null; render(); };
         ui.speakingMsgId = msgId;
@@ -899,205 +868,75 @@ When you do NOT need a tool, reply directly to the user in clear Markdown.`;
         render();
       }
 
-      function getActiveConv() {
-        return app.conversations.find((c) => c.id === app.activeConvId) || app.conversations[0];
-      }
-
-      function scrollToBottom() {
-        const el = document.getElementById('messages-scroll');
-        if (el) el.scrollTop = el.scrollHeight;
-      }
-
+      function getActiveConv() { return app.conversations.find((c) => c.id === app.activeConvId) || app.conversations[0]; }
+      function scrollToBottom() { const el = document.getElementById('messages-scroll'); if (el) el.scrollTop = el.scrollHeight; }
       function updateStreamingMessage(aiMsg) {
         const el = document.getElementById(`msg-content-${aiMsg.id}`);
-        if (el) {
-          el.innerHTML = renderMarkdown(aiMsg.content);
-          scrollToBottom();
-        }
-      }
-
-      // ========= RENDER UI =========
-      function render() {
-        document.documentElement.setAttribute('data-theme', app.settings.theme);
-        const conv = getActiveConv();
-        const s = app.settings;
-
-        document.getElementById('root').innerHTML = `
-          <div class="shell">
-            <div class="sidebar-backdrop ${ui.sidebarOpen ? 'open' : ''}" data-act="close-sidebar"></div>
-
-            <aside class="sidebar ${ui.sidebarOpen ? 'open' : ''}">
-              <div class="sidebar-top">
-                <div class="brand">
-                  <div class="brand-left">
-                    <div class="brand-badge">T</div>
-                    <span>TIZOKU AI</span>
-                  </div>
-                  <button class="btn-icon" data-act="toggle-theme" title="Toggle Light/Dark">${s.theme === 'dark' ? '☀️' : '🌙'}</button>
-                </div>
-                <button class="btn btn-primary" style="width:100%" data-act="new-chat">+ New Chat</button>
-              </div>
-
-              <div class="conv-list">
-                ${app.conversations.map((c) => `
-                  <div class="conv-item ${c.id === conv.id ? 'active' : ''}" data-conv="${c.id}">
-                    <span class="conv-title">${esc(c.title)}</span>
-                    ${app.conversations.length > 1 ? `<button class="conv-del" data-del-conv="${c.id}" title="Delete chat">✕</button>` : ''}
-                  </div>
-                `).join('')}
-              </div>
-
-              <div class="sidebar-foot">
-                <button class="btn btn-secondary" style="width:100%;justify-content:space-between" data-act="open-memory">
-                  <span>🧠 Memory &amp; Tasks</span>
-                  <span style="font-size:0.75rem;color:var(--text-3)">${app.memories.length} / ${app.tasks.filter((t) => !t.done).length}</span>
-                </button>
-                <button class="btn btn-secondary" style="width:100%;justify-content:space-between" data-act="open-settings">
-                  <span>⚙️ Ollama &amp; Settings</span>
-                  <span class="dot ${s.ollamaConnected ? 'dot-ok' : 'dot-local'}"></span>
-                </button>
-              </div>
-            </aside>
-
-            <section class="main">
-              <header class="topbar">
-                <div class="topbar-left">
-                  <button class="btn-icon menu-btn" data-act="open-sidebar" aria-label="Menu">☰</button>
-                  <button class="status-pill" data-act="open-settings" title="Configure Ollama model">
-                    <span class="dot ${s.ollamaConnected ? 'dot-ok' : 'dot-local'}"></span>
-                    <span>${s.ollamaConnected ? `Ollama: ${esc(s.model)}` : 'Local Tool Mode • Connect Ollama'}</span>
-                  </button>
-                </div>
-                <div style="display:flex;gap:6px;align-items:center">
-                  <button class="btn-icon" data-act="export-md" title="Export chat as Markdown">⬇</button>
-                  <button class="btn-icon" data-act="open-settings" title="Settings">⚙️</button>
-                </div>
-              </header>
-
-              <div class="messages" id="messages-scroll">
-                <div class="messages-inner">
-                  ${conv.messages.length === 0 ? `
-                    <div class="welcome">
-                      <div class="brand-badge" style="width:48px;height:48px;font-size:1.3rem;margin:0 auto">T</div>
-                      <h1>How can TIZOKU AI help today?</h1>
-                      <p>Open-source AI agent powered by local <strong>Ollama</strong> models (zero API fees) with streaming Markdown, multi-step tools, persistent memory &amp; voice.</p>
-                      <div class="starter-grid">
-                        <button class="starter-card" data-prompt="Search Brihadeeswarar Temple">
-                          <div class="starter-tag">Web Search Tool</div>
-                          <div class="starter-text">Search Brihadeeswarar Temple</div>
-                        </button>
-                        <button class="starter-card" data-prompt="Calculate 18% of 24500">
-                          <div class="starter-tag">Precision Math</div>
-                          <div class="starter-text">Calculate 18% GST on ₹24,500</div>
-                        </button>
-                        <button class="starter-card" data-prompt="Remember my office shift starts at 9:30 AM">
-                          <div class="starter-tag">Long-Term Memory</div>
-                          <div class="starter-text">Remember my shift starts at 9:30 AM</div>
-                        </button>
-                        <button class="starter-card" data-prompt="Add task Review employee attendance register at 6 PM">
-                          <div class="starter-tag">Task Agent</div>
-                          <div class="starter-text">Add task: Review attendance at 6 PM</div>
-                        </button>
-                      </div>
-                    </div>
-                  ` : conv.messages.map((m) => m.role === 'user' ? `
-                    <div class="msg-row user">
-                      <div class="bubble-user">${esc(m.content)}</div>
-                    </div>
-                  ` : `
-                    <div class="msg-row">
-                      <div class="avatar">T</div>
-                      <div class="bubble-ai">
-                        ${m.steps && m.steps.length ? `
-                          <details class="steps-box">
-                            <summary>⚡ Used ${m.steps.length} Agent Tool${m.steps.length > 1 ? 's' : ''}: ${m.steps.map((st) => esc(st.tool)).join(', ')}</summary>
-                            <div class="steps-body">
-                              ${m.steps.map((st) => `
-                                <div class="step-item">
-                                  <div class="step-tool">${esc(st.tool)}(${esc(JSON.stringify(st.args))})</div>
-                                  <div class="step-out">${esc(st.output)}</div>
-                                </div>
-                              `).join('')}
-                            </div>
-                          </details>
-                        ` : ''}
-                        <div id="msg-content-${m.id}">${renderMarkdown(m.content)}</div>
-                        <div class="msg-actions">
-                          <button class="mini-btn" data-speak="${m.id}">${ui.speakingMsgId === m.id ? '⏹ Stop' : '🔊 Listen'}</button>
-                          <button class="mini-btn" data-copy-msg="${m.id}">📋 Copy</button>
-                          <span style="font-size:0.72rem;color:var(--text-3)">${esc(m.modelUsed || '')}</span>
-                        </div>
-                      </div>
-                    </div>
-                  `).join('')}
-                </div>
-              </div>
-
-              <div class="composer-wrap">
-                <div class="composer-box">
-                  <button class="btn-icon mic-btn ${ui.recording ? 'recording' : ''}" data-act="voice" title="Voice input" aria-label="Voice input">🎤</button>
-                  <textarea id="composer-input" class="composer-input" rows="1" placeholder="Ask anything, search, calculate, save a memory or task…"></textarea>
-                  ${ui.streaming
-                    ? `<button class="send-btn" data-act="stop-stream" title="Stop">■</button>`
-                    : `<button class="send-btn" data-act="send" title="Send">↑</button>`
-                  }
-                </div>
-                <div class="composer-hint">
-                  <span>Zero paid APIs • ${s.toolsEnabled ? 'Agent tools ON' : 'Agent tools OFF'}</span>
-                  <span>${s.ollamaConnected ? `Streaming from ${esc(s.ollamaUrl)}` : 'Offline Local Tool Mode'}</span>
-                </div>
-              </div>
-            </section>
-          </div>
-
-          ${ui.modal === 'settings' ? renderSettingsModal() : ''}
-          ${ui.modal === 'memory' ? renderMemoryModal() : ''}
-          ${ui.toast ? `<div class="toast">${esc(ui.toast)}</div>` : ''}
-        `;
-
-        bindEvents();
+        if (el) { el.innerHTML = renderMarkdown(aiMsg.content); scrollToBottom(); }
       }
 
       function renderSettingsModal() {
         const s = app.settings;
-        const models = s.availableModels.length ? s.availableModels : [s.model, 'llama3.2', 'qwen2.5:7b', 'gemma3:4b', 'deepseek-r1:8b', 'mistral'].filter((v, i, a) => a.indexOf(v) === i);
+        const p = PROVIDERS[s.provider] || PROVIDERS.gemini;
+        const keyFieldVal = s.provider === 'gemini' ? s.geminiKey : s.provider === 'groq' ? s.groqKey : s.openrouterKey;
+        const curModel = s.provider === 'gemini' ? s.geminiModel : s.provider === 'groq' ? s.groqModel : s.provider === 'openrouter' ? s.openrouterModel : s.ollamaModel;
+        const modelList = s.provider === 'ollama' && s.ollamaModels.length ? s.ollamaModels : p.models;
+
         return `
           <div class="modal-bg" data-act="close-modal">
             <div class="modal" onclick="event.stopPropagation()">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
-                <h2 style="margin:0;font-size:1.15rem">Ollama &amp; Agent Settings</h2>
+                <h2 style="margin:0;font-size:1.15rem">AI Model &amp; Agent Settings</h2>
                 <button class="btn-icon" data-act="close-modal">✕</button>
               </div>
 
               <div class="pill-tabs">
-                <button class="pill-tab ${ui.settingsTab === 'ollama' ? 'active' : ''}" data-stab="ollama">Local Ollama</button>
+                <button class="pill-tab ${ui.settingsTab === 'provider' ? 'active' : ''}" data-stab="provider">AI Provider</button>
                 <button class="pill-tab ${ui.settingsTab === 'agent' ? 'active' : ''}" data-stab="agent">Agent &amp; Voice</button>
-                <button class="pill-tab ${ui.settingsTab === 'guide' ? 'active' : ''}" data-stab="guide">Setup Guide</button>
               </div>
 
-              ${ui.settingsTab === 'ollama' ? `
-                <div class="field">
-                  <label>Ollama Server URL (local or HTTPS tunnel for phone)</label>
-                  <input id="set-url" type="url" value="${esc(s.ollamaUrl)}" placeholder="http://localhost:11434" />
+              ${ui.settingsTab === 'provider' ? `
+                <div class="provider-grid">
+                  ${Object.entries(PROVIDERS).map(([id, info]) => `
+                    <button class="provider-card ${s.provider === id ? 'active' : ''}" data-provider="${id}">
+                      <div style="font-weight:800">${info.name}</div>
+                      <div style="font-size:0.71rem;color:var(--text-2);margin-top:2px">${info.badge}</div>
+                    </button>
+                  `).join('')}
                 </div>
-                <div style="display:flex;gap:8px;margin-bottom:12px">
-                  <button class="btn btn-primary" data-act="test-ollama" ${ui.testingOllama ? 'disabled' : ''}>
-                    ${ui.testingOllama ? 'Connecting…' : 'Test & Load Models'}
-                  </button>
-                </div>
-                ${ui.ollamaTestMsg ? `<div style="padding:10px 12px;border-radius:11px;background:var(--surface-2);font-size:0.8rem;margin-bottom:13px;color:${s.ollamaConnected ? 'var(--teal)' : 'var(--text-2)'}">${esc(ui.ollamaTestMsg)}</div>` : ''}
+
+                ${s.provider === 'ollama' ? `
+                  <div class="field">
+                    <label>Ollama Server URL (Mac/PC or Cloudflare Tunnel)</label>
+                    <input id="set-ollama-url" type="url" value="${esc(s.ollamaUrl)}" placeholder="http://localhost:11434" />
+                  </div>
+                  <div style="display:flex;gap:8px;margin-bottom:12px">
+                    <button class="btn btn-secondary" data-act="test-ollama" ${ui.testing ? 'disabled' : ''}>${ui.testing ? 'Connecting…' : 'Test & Load Local Models'}</button>
+                  </div>
+                  ${ui.testMsg ? `<div style="padding:9px 11px;border-radius:10px;background:var(--surface-2);font-size:0.78rem;margin-bottom:12px;color:var(--text-2)">${esc(ui.testMsg)}</div>` : ''}
+                ` : `
+                  <div class="field">
+                    <label>${p.keyLabel}</label>
+                    <input id="set-api-key" type="password" value="${esc(keyFieldVal)}" placeholder="${p.keyPlaceholder}" autocomplete="off" />
+                    <div style="margin-top:5px;font-size:0.75rem">
+                      <a href="${p.keyUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:700">Get a free ${p.name} key →</a>
+                    </div>
+                  </div>
+                `}
+
                 <div class="field">
-                  <label>Open-Source Model</label>
+                  <label>Model</label>
                   <select id="set-model">
-                    ${models.map((m) => `<option value="${esc(m)}" ${m === s.model ? 'selected' : ''}>${esc(m)}</option>`).join('')}
+                    ${modelList.map((m) => `<option value="${esc(m)}" ${m === curModel ? 'selected' : ''}>${esc(m)}</option>`).join('')}
                   </select>
                 </div>
-                <button class="btn btn-primary" style="width:100%" data-act="save-settings">Save Settings</button>
-              ` : ui.settingsTab === 'agent' ? `
+
+                <button class="btn btn-primary" style="width:100%" data-act="save-provider">Save &amp; Activate ${p.name}</button>
+              ` : `
                 <div class="field">
                   <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
                     <input id="set-tools" type="checkbox" ${s.toolsEnabled ? 'checked' : ''} style="width:auto" />
-                    Enable Multi-Step Agentic Tools (web search, math, memory, tasks)
+                    Enable Agentic Tools (Web Search, Math, Memory, Tasks)
                   </label>
                 </div>
                 <div class="field">
@@ -1117,19 +956,10 @@ When you do NOT need a tool, reply directly to the user in clear Markdown.`;
                   </label>
                 </div>
                 <div class="field">
-                  <label>System Instructions</label>
+                  <label>System Prompt</label>
                   <textarea id="set-sys" rows="3">${esc(s.systemPrompt)}</textarea>
                 </div>
-                <button class="btn btn-primary" style="width:100%" data-act="save-agent-settings">Save Agent Preferences</button>
-              ` : `
-                <div style="font-size:0.84rem;color:var(--text-2);line-height:1.6">
-                  <p style="margin-top:0"><strong>Connect free open-source models via Ollama (zero API fees):</strong></p>
-                  <ol style="padding-left:18px">
-                    <li>Install <strong>Ollama</strong> on your PC/Mac/Linux from <code>ollama.com</code> and pull a model:<br/><code>ollama pull llama3.2</code> (or <code>qwen2.5:7b</code>, <code>gemma3:4b</code>, <code>deepseek-r1:8b</code>)</li>
-                    <li>Start Ollama with CORS enabled:<br/><code>OLLAMA_ORIGINS="*" ollama serve</code></li>
-                    <li>To use your computer's Ollama from your <strong>iPhone or Android</strong> anywhere, run a free Cloudflare quick tunnel:<br/><code>cloudflared tunnel --url http://localhost:11434</code><br/>and paste the <code>https://...trycloudflare.com</code> URL into the <strong>Local Ollama</strong> tab!</li>
-                  </ol>
-                </div>
+                <button class="btn btn-primary" style="width:100%" data-act="save-agent">Save Agent Preferences</button>
               `}
             </div>
           </div>
@@ -1145,7 +975,7 @@ When you do NOT need a tool, reply directly to the user in clear Markdown.`;
                 <button class="btn-icon" data-act="close-modal">✕</button>
               </div>
               <h3 style="margin:0 0 8px;font-size:0.9rem">Saved Memories (${app.memories.length})</h3>
-              ${app.memories.length === 0 ? `<p style="font-size:0.82rem;color:var(--text-3)">Say "Remember ..." in chat to save facts here.</p>` : app.memories.map((m) => `
+              ${app.memories.length === 0 ? `<p style="font-size:0.82rem;color:var(--text-3)">Say "Remember ..." in chat to save facts permanently.</p>` : app.memories.map((m) => `
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:var(--surface-2);margin-bottom:6px;font-size:0.84rem">
                   <span>${esc(m.text)}</span>
                   <button data-del-mem="${m.id}" style="color:var(--accent);font-weight:700">✕</button>
@@ -1167,31 +997,147 @@ When you do NOT need a tool, reply directly to the user in clear Markdown.`;
         `;
       }
 
+      function render() {
+        document.documentElement.setAttribute('data-theme', app.settings.theme);
+        const conv = getActiveConv();
+        const ready = isAiReady();
+
+        document.getElementById('root').innerHTML = `
+          <div class="shell">
+            <div class="sidebar-backdrop ${ui.sidebarOpen ? 'open' : ''}" data-act="close-sidebar"></div>
+
+            <aside class="sidebar ${ui.sidebarOpen ? 'open' : ''}">
+              <div class="sidebar-top">
+                <div class="brand">
+                  <div class="brand-left">
+                    <div class="brand-badge">T</div>
+                    <span>TIZOKU AI</span>
+                  </div>
+                  <button class="btn-icon" data-act="toggle-theme" title="Theme">${app.settings.theme === 'dark' ? '☀️' : '🌙'}</button>
+                </div>
+                <button class="btn btn-primary" style="width:100%" data-act="new-chat">+ New Chat</button>
+              </div>
+
+              <div class="conv-list">
+                ${app.conversations.map((c) => `
+                  <div class="conv-item ${c.id === conv.id ? 'active' : ''}" data-conv="${c.id}">
+                    <span class="conv-title">${esc(c.title)}</span>
+                    ${app.conversations.length > 1 ? `<button class="conv-del" data-del-conv="${c.id}">✕</button>` : ''}
+                  </div>
+                `).join('')}
+              </div>
+
+              <div class="sidebar-foot">
+                <button class="btn btn-secondary" style="width:100%;justify-content:space-between" data-act="open-memory">
+                  <span>🧠 Memory &amp; Tasks</span>
+                  <span style="font-size:0.75rem;color:var(--text-3)">${app.memories.length} / ${app.tasks.filter((t) => !t.done).length}</span>
+                </button>
+                <button class="btn btn-secondary" style="width:100%;justify-content:space-between" data-act="open-settings">
+                  <span>⚙️ AI Model &amp; Keys</span>
+                  <span class="dot ${ready ? 'dot-ok' : 'dot-local'}"></span>
+                </button>
+              </div>
+            </aside>
+
+            <section class="main">
+              <header class="topbar">
+                <div class="topbar-left">
+                  <button class="btn-icon menu-btn" data-act="open-sidebar" aria-label="Menu">☰</button>
+                  <button class="status-pill" data-act="open-settings">
+                    <span class="dot ${ready ? 'dot-ok' : 'dot-local'}"></span>
+                    <span>${esc(activeModelLabel())}</span>
+                  </button>
+                </div>
+                <div style="display:flex;gap:6px;align-items:center">
+                  <button class="btn-icon" data-act="export-md" title="Export Markdown">⬇</button>
+                  <button class="btn-icon" data-act="open-settings" title="Settings">⚙️</button>
+                </div>
+              </header>
+
+              <div class="messages" id="messages-scroll">
+                <div class="messages-inner">
+                  ${conv.messages.length === 0 ? `
+                    <div class="welcome">
+                      <div class="brand-badge" style="width:48px;height:48px;font-size:1.3rem;margin:0 auto">T</div>
+                      <h1>How can TIZOKU AI help today?</h1>
+                      <p>ChatGPT &amp; Claude-style AI agent for <strong>iPhone &amp; Android</strong>. Works directly with free <strong>Google Gemini</strong>, <strong>Groq</strong>, <strong>OpenRouter</strong>, or local <strong>Ollama</strong> — plus built-in search, math, memory, tasks &amp; voice.</p>
+                      ${!ready ? `<button class="btn btn-primary" style="margin-bottom:16px" data-act="open-settings">⚡ Connect Free AI on Phone (30 sec)</button>` : ''}
+                      <div class="starter-grid">
+                        <button class="starter-card" data-prompt="Search Brihadeeswarar Temple">
+                          <div class="starter-tag">Web Search Tool</div>
+                          <div class="starter-text">Search Brihadeeswarar Temple</div>
+                        </button>
+                        <button class="starter-card" data-prompt="Calculate 18% of 24500">
+                          <div class="starter-tag">Precision Math</div>
+                          <div class="starter-text">Calculate 18% GST on ₹24,500</div>
+                        </button>
+                        <button class="starter-card" data-prompt="Remember my office shift starts at 9:30 AM">
+                          <div class="starter-tag">Long-Term Memory</div>
+                          <div class="starter-text">Remember my shift starts at 9:30 AM</div>
+                        </button>
+                        <button class="starter-card" data-prompt="Add task Review employee attendance at 6 PM">
+                          <div class="starter-tag">Task Agent</div>
+                          <div class="starter-text">Add task: Review attendance at 6 PM</div>
+                        </button>
+                      </div>
+                    </div>
+                  ` : conv.messages.map((m) => m.role === 'user' ? `
+                    <div class="msg-row user"><div class="bubble-user">${esc(m.content)}</div></div>
+                  ` : `
+                    <div class="msg-row">
+                      <div class="avatar">T</div>
+                      <div class="bubble-ai">
+                        ${m.steps && m.steps.length ? `
+                          <details class="steps-box">
+                            <summary>⚡ Used ${m.steps.length} Agent Tool${m.steps.length > 1 ? 's' : ''}: ${m.steps.map((st) => esc(st.tool)).join(', ')}</summary>
+                            <div class="steps-body">
+                              ${m.steps.map((st) => `<div class="step-item"><div class="step-tool">${esc(st.tool)}(${esc(JSON.stringify(st.args))})</div><div class="step-out">${esc(st.output)}</div></div>`).join('')}
+                            </div>
+                          </details>
+                        ` : ''}
+                        <div id="msg-content-${m.id}">${renderMarkdown(m.content)}</div>
+                        <div class="msg-actions">
+                          <button class="mini-btn" data-speak="${m.id}">${ui.speakingMsgId === m.id ? '⏹ Stop' : '🔊 Listen'}</button>
+                          <button class="mini-btn" data-copy-msg="${m.id}">📋 Copy</button>
+                          <span style="font-size:0.72rem;color:var(--text-3)">${esc(m.modelUsed || '')}</span>
+                        </div>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="composer-wrap">
+                <div class="composer-box">
+                  <button class="btn-icon mic-btn ${ui.recording ? 'recording' : ''}" data-act="voice" aria-label="Voice input">🎤</button>
+                  <textarea id="composer-input" class="composer-input" rows="1" placeholder="Message TIZOKU AI…"></textarea>
+                  ${ui.streaming ? `<button class="send-btn" data-act="stop-stream">■</button>` : `<button class="send-btn" data-act="send">↑</button>`}
+                </div>
+                <div class="composer-hint">
+                  <span>${app.settings.toolsEnabled ? 'Agent tools ON' : 'Agent tools OFF'} • Private local storage</span>
+                  <span>${ready ? esc(activeModelLabel()) : 'Local Tool Mode (tap ⚙️ for full AI)'}</span>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          ${ui.modal === 'settings' ? renderSettingsModal() : ''}
+          ${ui.modal === 'memory' ? renderMemoryModal() : ''}
+          ${ui.toast ? `<div class="toast">${esc(ui.toast)}</div>` : ''}
+        `;
+        bindEvents();
+      }
+
       function bindEvents() {
         const input = document.getElementById('composer-input');
         if (input) {
-          input.oninput = () => {
-            input.style.height = 'auto';
-            input.style.height = Math.min(150, input.scrollHeight) + 'px';
-          };
-          input.onkeydown = (e) => {
-            if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSend(); }
-          };
+          input.oninput = () => { input.style.height = 'auto'; input.style.height = Math.min(150, input.scrollHeight) + 'px'; };
+          input.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSend(); } };
         }
-
-        document.querySelectorAll('[data-prompt]').forEach((b) => {
-          b.onclick = () => handleSend(b.getAttribute('data-prompt'));
-        });
-
+        document.querySelectorAll('[data-prompt]').forEach((b) => { b.onclick = () => handleSend(b.getAttribute('data-prompt')); });
         document.querySelectorAll('[data-conv]').forEach((el) => {
-          el.onclick = (e) => {
-            if (e.target.closest('[data-del-conv]')) return;
-            app.activeConvId = el.getAttribute('data-conv');
-            ui.sidebarOpen = false;
-            persist(); render(); scrollToBottom();
-          };
+          el.onclick = (e) => { if (e.target.closest('[data-del-conv]')) return; app.activeConvId = el.getAttribute('data-conv'); ui.sidebarOpen = false; persist(); render(); scrollToBottom(); };
         });
-
         document.querySelectorAll('[data-del-conv]').forEach((b) => {
           b.onclick = (e) => {
             e.stopPropagation();
@@ -1202,47 +1148,20 @@ When you do NOT need a tool, reply directly to the user in clear Markdown.`;
             persist(); render();
           };
         });
-
         document.querySelectorAll('[data-copy-b64]').forEach((b) => {
-          b.onclick = () => {
-            const code = decodeURIComponent(escape(atob(b.getAttribute('data-copy-b64'))));
-            navigator.clipboard?.writeText(code).then(() => toast('Code copied'));
-          };
+          b.onclick = () => navigator.clipboard?.writeText(decodeURIComponent(escape(atob(b.getAttribute('data-copy-b64'))))).then(() => toast('Code copied'));
         });
-
         document.querySelectorAll('[data-copy-msg]').forEach((b) => {
-          b.onclick = () => {
-            const m = getActiveConv().messages.find((x) => x.id === b.getAttribute('data-copy-msg'));
-            if (m) navigator.clipboard?.writeText(m.content).then(() => toast('Reply copied'));
-          };
+          b.onclick = () => { const m = getActiveConv().messages.find((x) => x.id === b.getAttribute('data-copy-msg')); if (m) navigator.clipboard?.writeText(m.content).then(() => toast('Reply copied')); };
         });
-
         document.querySelectorAll('[data-speak]').forEach((b) => {
-          b.onclick = () => {
-            const m = getActiveConv().messages.find((x) => x.id === b.getAttribute('data-speak'));
-            if (m) speakText(m.id, m.content);
-          };
+          b.onclick = () => { const m = getActiveConv().messages.find((x) => x.id === b.getAttribute('data-speak')); if (m) speakText(m.id, m.content); };
         });
-
-        document.querySelectorAll('[data-stab]').forEach((b) => {
-          b.onclick = () => { ui.settingsTab = b.getAttribute('data-stab'); render(); };
-        });
-
-        document.querySelectorAll('[data-del-mem]').forEach((b) => {
-          b.onclick = () => { app.memories = app.memories.filter((m) => m.id !== b.getAttribute('data-del-mem')); persist(); render(); };
-        });
-
-        document.querySelectorAll('[data-toggle-task]').forEach((cb) => {
-          cb.onchange = () => {
-            const t = app.tasks.find((x) => x.id === cb.getAttribute('data-toggle-task'));
-            if (t) { t.done = !t.done; persist(); render(); }
-          };
-        });
-
-        document.querySelectorAll('[data-del-task]').forEach((b) => {
-          b.onclick = () => { app.tasks = app.tasks.filter((t) => t.id !== b.getAttribute('data-del-task')); persist(); render(); };
-        });
-
+        document.querySelectorAll('[data-stab]').forEach((b) => { b.onclick = () => { ui.settingsTab = b.getAttribute('data-stab'); render(); }; });
+        document.querySelectorAll('[data-provider]').forEach((b) => { b.onclick = () => { app.settings.provider = b.getAttribute('data-provider'); ui.testMsg = ''; render(); }; });
+        document.querySelectorAll('[data-del-mem]').forEach((b) => { b.onclick = () => { app.memories = app.memories.filter((m) => m.id !== b.getAttribute('data-del-mem')); persist(); render(); }; });
+        document.querySelectorAll('[data-toggle-task]').forEach((cb) => { cb.onchange = () => { const t = app.tasks.find((x) => x.id === cb.getAttribute('data-toggle-task')); if (t) { t.done = !t.done; persist(); render(); } }; });
+        document.querySelectorAll('[data-del-task]').forEach((b) => { b.onclick = () => { app.tasks = app.tasks.filter((t) => t.id !== b.getAttribute('data-del-task')); persist(); render(); }; });
         document.querySelectorAll('[data-act]').forEach((b) => {
           b.onclick = () => {
             const act = b.getAttribute('data-act');
@@ -1257,16 +1176,20 @@ When you do NOT need a tool, reply directly to the user in clear Markdown.`;
             else if (act === 'stop-stream') { ui.abortController?.abort(); }
             else if (act === 'voice') toggleVoiceInput();
             else if (act === 'test-ollama') {
-              const urlVal = document.getElementById('set-url')?.value.trim();
+              const urlVal = document.getElementById('set-ollama-url')?.value.trim();
               if (urlVal) app.settings.ollamaUrl = urlVal;
-              testOllamaConnection(false);
+              testOllama(false);
             }
-            else if (act === 'save-settings') {
-              app.settings.ollamaUrl = document.getElementById('set-url')?.value.trim() || app.settings.ollamaUrl;
-              app.settings.model = document.getElementById('set-model')?.value || app.settings.model;
-              persist(); ui.modal = null; toast('Ollama settings saved');
+            else if (act === 'save-provider') {
+              const s = app.settings;
+              const modelVal = document.getElementById('set-model')?.value;
+              if (s.provider === 'gemini') { s.geminiKey = document.getElementById('set-api-key')?.value.trim() || ''; if (modelVal) s.geminiModel = modelVal; }
+              else if (s.provider === 'groq') { s.groqKey = document.getElementById('set-api-key')?.value.trim() || ''; if (modelVal) s.groqModel = modelVal; }
+              else if (s.provider === 'openrouter') { s.openrouterKey = document.getElementById('set-api-key')?.value.trim() || ''; if (modelVal) s.openrouterModel = modelVal; }
+              else if (s.provider === 'ollama') { s.ollamaUrl = document.getElementById('set-ollama-url')?.value.trim() || s.ollamaUrl; if (modelVal) s.ollamaModel = modelVal; }
+              persist(); ui.modal = null; toast(`${PROVIDERS[s.provider].name} saved`);
             }
-            else if (act === 'save-agent-settings') {
+            else if (act === 'save-agent') {
               app.settings.toolsEnabled = Boolean(document.getElementById('set-tools')?.checked);
               app.settings.temperature = Number(document.getElementById('set-temp')?.value) || 0.6;
               app.settings.ttsSpeed = Number(document.getElementById('set-speed')?.value) || 1;
@@ -1277,9 +1200,7 @@ When you do NOT need a tool, reply directly to the user in clear Markdown.`;
             else if (act === 'export-md') {
               const c = getActiveConv();
               const md = `# ${c.title}\n\n` + c.messages.map((m) => `### ${m.role === 'user' ? 'You' : 'TIZOKU AI'}\n\n${m.content}`).join('\n\n---\n\n');
-              const blob = new Blob([md], { type: 'text/markdown' });
-              const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'tizoku-ai-chat.md'; a.click();
-              URL.revokeObjectURL(a.href);
+              const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([md], { type: 'text/markdown' })); a.download = 'tizoku-ai-chat.md'; a.click();
               toast('Exported Markdown');
             }
           };
@@ -1287,9 +1208,8 @@ When you do NOT need a tool, reply directly to the user in clear Markdown.`;
       }
 
       render();
-      // Silently probe local Ollama on desktop if configured to localhost
-      if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
-        testOllamaConnection(true);
+      if (app.settings.provider === 'ollama' && (location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+        testOllama(true);
       }
     })();
   </script>
