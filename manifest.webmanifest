@@ -1,0 +1,9 @@
+{
+  "name": "TIZOKU AI — Open-Source Agent",
+  "short_name": "TIZOKU AI",
+  "description": "ChatGPT & Claude-style open-source AI agent powered by local Ollama models with streaming Markdown, multi-step agentic tools, memory, and voice.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FAF9F6",
+  "theme_color": "#C85A32"
+}
